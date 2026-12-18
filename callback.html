@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ComEd · Tesla</title><style>body{background:#091521;color:#ecfaff;font:18px/1.5 system-ui;margin:12vh auto;padding:20px;max-width:32em}h1{color:#43edbd}button{padding:14px;font:inherit}</style>
+<h1>ComEd · Model X</h1><p id="msg">Страница возврата после входа в Tesla.</p><button hidden>Скопировать для локальной настройки</button>
+<script>
+const url=new URL(location.href), btn=document.querySelector('button'), msg=document.querySelector('#msg');
+history.replaceState(null,'',url.pathname);
+if(url.searchParams.get('code')&&url.searchParams.get('state')){
+ msg.textContent='Передайте ссылку только в локальную программу, из которой вы начали вход. Не отправляйте её в чат.';
+ btn.hidden=false;btn.onclick=async()=>{await navigator.clipboard.writeText(url.href);btn.textContent='Скопировано'};
+}else if(url.search)msg.textContent='Вход не завершён. Повторите авторизацию.';
+</script></html>
